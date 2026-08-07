@@ -47,12 +47,13 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     - git commit -m "Add initial learning log" : _saves the snapshot with a short message (in "") describing what changed._
 7. To verfiy that commit was saved: git log
 8. To confirm working directory is clean (no uncommitted changes) : git status
-9. To view compact version fo commit history: git log --oneline
-10. To create a branch called add-resources (can be diff): git checkout -b add-resources
+9. To view compact version fo commit history (part after -- is for output format only not crucial part of code): git log --oneline
+10. To create a branch called add-resources, the checkout part swicthes to the branch while the -b is for branch and it creates: git checkout -b add-resources
 11. To confirm that we are on new branch (should have asterisk/* before branch name): git branch
-12. 
+12. To delete branch (use -D for force delete): git branch -d [name]
 13.
 14.
 
 ## Ultimate Takeaway
 __GIT CHANGES CHANGES OVER TIME__
+__This is for Merging Conflic purposes only; do not try at home__
