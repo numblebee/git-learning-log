@@ -54,5 +54,7 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 13.
 14.
 
-## Ultimate Takeaway
-__GIT CHANGES CHANGES OVER TIME__
+## What I Learned Today
+- Git tracks changes __to__ files __over__ _time_
+- Branches let you experiment __without__ affecting the main project
+- You can __merge__ branches back together when ready
