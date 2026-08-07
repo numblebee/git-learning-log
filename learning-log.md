@@ -11,12 +11,16 @@ I'm learning Git and version control to track my work.
 __Version Control__ - a system that tracks changes to files over time, allowing multiple people to collaborate on projects without overwriting each other's work. It lets you revert to previous versions, manage different branches of development, and see who made what changes.
 - __Git__ - a version control system that tracks changes in computer files and helps coordinate work among multiple people. It allows you to save different versions of your code, revert to previous states, and merge contributions from various team members efficiently. A code editor with a built-in terminal is where you will edit files and run all your Git commands. It works without needing to stay connected to main server (decentralized repository cloning), allowing developers to work locally with full project history and offline capability unlike others.***Git Commits What is Saved (As It Exists On Disk), So Save First Then Commit***.
 
+    - Branch - a version control concept, like a separate timeline in your project. It lets you work on new features or fixes without changing the main version. Once ready, you can merge your changes back into the main timeline.
+        1. __Merge Conflict__ - when two separate changes to the same part of a file cannot be automatically combined by a version control system (like Git). It requires manual intervention to decide which changes to keep.
+
     - **Repo** - a central storage location, often used in version control systems like Git, where all the files, folders, and the complete history of a project are kept. It allows teams to collaborate on code, track changes, and revert to previous versions if needed.
 
     - __Commit__ - like saving your work in a version control system (like Git). It records a snapshot of your project's files at a specific point in time, along with a message describing the changes you made. This allows you to track history and revert to previous versions.
-        1. Green Bar - Newly added lines
-        2. Blue Bar - Existing lines that have been modified
-        3. Red Bar - Deleted lines
+        1. __Commit Hash__ - the short code at the start of each line is a unique identifier for that commit. Git generates it automatically. You can use it later to jump back to any specific snapshot in your project's history.
+        2. __Green Bar__ - Newly added lines
+        3. __Blue Bar__ - Existing lines that have been modified
+        4. __Red Bar__ - Deleted lines
 
     ***BASICALLY, GIT IS THE TOOL YOU USE TO PAIR WITH A REPO (FOLDER) THAT TRACKS EVERY CHANGES (COMMITS) TO THAT FOLDER/REPO AND ALL YOUR REPOS ARE STORED IN YOUR GITHUB PROFILE***
 
@@ -42,6 +46,13 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     - git add learning-log.md : _tells Git you want to include this file in your next snapshot. This is called "staging."_
     - git commit -m "Add initial learning log" : _saves the snapshot with a short message (in "") describing what changed._
 7. To verfiy that commit was saved: git log
+8. To confirm working directory is clean (no uncommitted changes) : git status
+9. To view compact version fo commit history: git log --oneline
+10. To create a branch called add-resources (can be diff): git checkout -b add-resources
+11. To confirm that we are on new branch (should have asterisk/* before branch name): git branch
+12. 
+13.
+14.
 
-## __Ultimate Takeaway
+## Ultimate Takeaway
 __GIT CHANGES CHANGES OVER TIME__
