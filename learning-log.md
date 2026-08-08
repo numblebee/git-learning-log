@@ -46,7 +46,7 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     - git add learning-log.md : _tells Git you want to include this file in your next snapshot. This is called "staging."_
     - git commit -m "Add initial learning log" : _saves the snapshot with a short message (in "") describing what changed._
 7. To verfiy that commit was saved: git log
-8. To confirm working directory is clean (no uncommitted changes) : git status
+8. To confirm working directory is clean (no uncommitted changes), any new edits that need to be committed : git status
 9. To view compact version fo commit history (part after -- is for output format only not crucial part of code): git log --oneline
 10. To create a branch called add-resources, the checkout part swicthes to the branch while the -b is for branch and it creates: git checkout -b add-resources
 ***Note: branch retains the commits not the saves so its better/recommended to commit before branching***
@@ -57,12 +57,52 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 15. We deleted the marker lines (====) between master and branch contents and joined them because they give options to either pick a side or concatenate without editing
 16. We used the _git add [filename]_ (this is known as staging and tells Git that the file is ready to be taken a snapshot/commit of) to tell Git that merge conflict has been resolved and then committed to tie both branches together
 17. To view a visual represantation of branch history: git log --oneline --graph
+18. To connect local repo to GitHub and push all commits:
+    - git remote add origin https://github.com/bumblebee255/git-learning-log.git
+    : tells Git where your remote repository lives. The name origin is the standard label for your primary remote.
 
+    - git branch -M main
+    :  renames your current branch to main if it isn't already. GitHub expects this name by default.
 
-## Ultimate Takeaway
-- __GIT CHANGES CHANGES OVER TIME__
-- __This is for Merging Conflic purposes only; do not try at home__
-- Git tracks changes __to__ files __over__ _time_
-- Branches let you experiment __without__ affecting the main project
-- You can __merge__ branches back together when ready
+    - git push -u origin main
+    :  uploads your entire commit history to GitHub. The -u flag links your local branch to the remote so future pushes are simpler.
+    
+    - git push origin add-resources
+    : uploads your feature branch so it appears in GitHub's branch list.
 
+## Git Troubleshooting & Real-World Insights
+
+### 1. Escaping the Vim Editor
+* **The Scenario:** Running `git commit --amend` without flags opens the terminal's default command-line text editor (Vim) to edit your commit message.
+* **The Solution:** To escape Vim safely without saving:
+  1. Press the `Esc` key a few times to exit edit mode.
+  2. Type `:q!` (quit and discard).
+  3. Press `Enter` to return to your normal command line.
+* **Pro-Tip:** To combine new changes into your last commit without opening Vim, stage your file first and use the `--no-edit` flag:
+  ```bash
+  git add learning-log.md
+  git commit --amend --no-edit
+  ```
+
+### 2. GitHub Error GH007: Private Email Push Declined
+* **The Scenario:** GitHub blocks pushes containing your personal email address if you have privacy protections enabled. Pushes fail with a `push declined due to email privacy restrictions` error.
+* **The Solution:**
+  * **Option A (Quickest):** Go to `github.com/settings/emails` and uncheck "Block command line pushes that expose my email".
+  * **Option B (Privacy First):** Configure local Git to use GitHub's private "no-reply" email:
+    ```bash
+    git config --global user.email "your-id+username@users.noreply.github.com"
+    ```
+
+### 3. Divergent History: The "Add a README" Trap
+* **The Scenario:** When initializing a repository on GitHub, checking the "Add a README" box creates an initial commit online. If you already have commits locally, your local and remote histories will **diverge**, resulting in a `[rejected] main -> main (non-fast-forward)` error.
+* **The Golden Rule:**
+  * **Starting fresh online:** Check "Add a README" to clone a non-empty repository.
+  * **Pushing existing local code:** Leave GitHub completely empty, then link the remote and push.
+
+### 4. Master vs. Main Branch Naming
+* **The Scenario:** Windows systems often default to naming the main branch `master` during `git init`. Attempting to switch branches before renaming results in the error:
+  `error: pathspec 'main' did not match any file(s) known to git`
+* **The Solution:** Rename your local default branch to match modern standards before pushing:
+  ```bash
+  git branch -M main
+  ```
