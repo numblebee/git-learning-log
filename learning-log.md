@@ -30,10 +30,10 @@ __Markdown (.md)__ - a lightweight formatting language that uses symbols includi
 
 __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 1. To check if Git is installed: git --version
-2. To set Git identity (global applies it to all repos): 
+2. To set Git identity (global applies it to all repos):
     - git config --global user.name "name"
     - git config --global user.email "name@example.com"
-3. To confirm identity is saved: 
+3. To confirm identity is saved:
     - git config --global --list
 4. To move to Desktop (or a local file for Git folder): cd ~/Desktop  OR  cd ~ (to Home directory if OneDrive backs Desktop)
 5. To create your project folder and move into it by running these commands: 
@@ -50,10 +50,16 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 9. To view compact version fo commit history (part after -- is for output format only not crucial part of code): git log --oneline
 10. To create a branch called add-resources, the checkout part swicthes to the branch while the -b is for branch and it creates: git checkout -b add-resources
 11. To confirm that we are on new branch (should have asterisk/* before branch name): git branch
-12. To delete branch (use -D for force delete): git branch -d [name]
-13.
-14.
+12. To check which branch you're in (shows * [branchname]): git branch
+13. To delete branch (use -D for force delete): git branch -d [name]
+14. To merge main/master with branch: git merge [branch-name]
+15. We deleted the marker lines (====) between master and branch contents and joined them because they give options to either pick a side or concatenate without editing
+
 
 ## Ultimate Takeaway
-__GIT CHANGES CHANGES OVER TIME__
-__This is for Merging Conflic purposes only; do not try at home__
+- __GIT CHANGES CHANGES OVER TIME__
+- __This is for Merging Conflic purposes only; do not try at home__
+- Git tracks changes __to__ files __over__ _time_
+- Branches let you experiment __without__ affecting the main project
+- You can __merge__ branches back together when ready
+
