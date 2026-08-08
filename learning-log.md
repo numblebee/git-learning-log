@@ -56,6 +56,7 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 14. To merge main/master with branch: git merge [branch-name]
 15. We deleted the marker lines (====) between master and branch contents and joined them because they give options to either pick a side or concatenate without editing
 16. We used the _git add [filename]_ (this is known as staging and tells Git that the file is ready to be taken a snapshot/commit of) to tell Git that merge conflict has been resolved and then committed to tie both branches together
+17. To view a visual represantation of branch history: git log --oneline --graph
 
 
 ## Ultimate Takeaway
