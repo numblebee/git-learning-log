@@ -70,6 +70,8 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     - git push origin add-resources
     : uploads your feature branch so it appears in GitHub's branch list.
 
+    ___git push__ is for local repo to remote repo (GitHub) and should be used when you make commits to the file while __git pull__ is for remote to local repo when a projet-mate or teammember makes edits to a project; __local repo and remote repo__ are two separate folders that need to be kept synced up at all times._
+
 ## Git Troubleshooting & Real-World Insights
 
 ### 1. Escaping the Vim Editor
