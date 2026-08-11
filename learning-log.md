@@ -67,9 +67,9 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     :  renames your current branch to main if it isn't already. GitHub expects this name by default.
 
     - git push -u origin main
-    :  uploads your entire commit history to GitHub. The -u flag links your local branch to the remote so future pushes are simpler.
+    :  uploads your entire commit history to GitHub. The -u flag links your local branch to the remote so future pushes are simpler. this 'main' refers to every file in that folder so you can use git push on the main branch of other files within that folder after this, NOT branch folders yet
     
-    - git push origin add-resources
+    - git push origin _branch name_
     : uploads your feature branch so it appears in GitHub's branch list.
 
     ___git push__ is for local repo to remote repo (GitHub) and should be used when you make commits to the file while __git pull__ is for remote to local repo when a projet-mate or teammember makes edits to a project; __local repo and remote repo__ are two separate folders that need to be kept synced up at all times._
