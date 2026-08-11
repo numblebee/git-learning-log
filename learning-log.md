@@ -74,6 +74,11 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 
     ___git push__ is for local repo to remote repo (GitHub) and should be used when you make commits to the file while __git pull__ is for remote to local repo when a projet-mate or teammember makes edits to a project; __local repo and remote repo__ are two separate folders that need to be kept synced up at all times._
 
+19. __Rebasing__:
+    - We did _echo "# Team Updates" > team-updates.md_  to create a new file called team-updates.md and write a Markdown heading into it. The > redirects the text into the file instead of printing it to the terminal. It was done because we need main to have a commit that our feature branch does not have. This simulates a real scenario where a teammate pushed new work while we were building your feature.
+
+You just need main to have a commit that your feature branch does not have. This simulates a real scenario where a teammate pushed new work while you were building your feature.
+
 ## Git Troubleshooting & Real-World Insights
 
 ### 1. Escaping the Vim Editor
