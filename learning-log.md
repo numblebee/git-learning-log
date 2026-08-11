@@ -76,6 +76,7 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
 
 19. __Rebasing__:
     - We did _echo "# Team Updates" > team-updates.md_  to create a new file called team-updates.md and write a Markdown heading into it. The > redirects the text into the file instead of printing it to the terminal. It was done because we need main to have a commit that our feature branch does not have. This simulates a real scenario where a teammate pushed new work while we were building your feature.
+    ### BRANCH IS BIGGER THAN FILES, SO ONE BRANCH CAN HAVE ALL FILES
 
 You just need main to have a commit that your feature branch does not have. This simulates a real scenario where a teammate pushed new work while you were building your feature.
 
