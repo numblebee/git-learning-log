@@ -182,3 +182,5 @@ You just need main to have a commit that your feature branch does not have. This
 
 ## Next Steps
 - Learn about rebasing and interactive rebase
+- Explore GitHub Actions for automation
+- Practice contributing to open source projects
