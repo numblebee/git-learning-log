@@ -73,10 +73,67 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     : uploads your feature branch so it appears in GitHub's branch list.
 
     ___git push__ is for local repo to remote repo (GitHub) and should be used when you make commits to the file while __git pull__ is for remote to local repo when a projet-mate or teammember makes edits to a project; __local repo and remote repo__ are two separate folders that need to be kept synced up at all times._
+## Git Rebase: Creating a Clean Linear History
 
-19. __Rebasing__:
-    - We did _echo "# Team Updates" > team-updates.md_  to create a new file called team-updates.md and write a Markdown heading into it. The > redirects the text into the file instead of printing it to the terminal. It was done because we need main to have a commit that our feature branch does not have. This simulates a real scenario where a teammate pushed new work while we were building your feature.
-    ### BRANCH IS BIGGER THAN FILES, SO ONE BRANCH CAN HAVE ALL FILES
+> **Key Concept**: Rebasing replays your feature branch commits on top of main's latest commit, transforming your feature branch into a direct, linear extension of main. This allows Git to perform a fast-forward merge cleanly without generating an extra merge commit.
+
+19. To create and switch to a feature branch for rebasing: git checkout -b feature/rebase-practice
+20. To simulate a teammate pushing new work to the remote main branch while you are working:
+    - Make your edits on your feature branch, stage, and commit them first.
+    - git checkout main : _switches you back to the main timeline._
+    - echo "# Team Updates" > team-updates.md : _creates a brand-new file with a title heading so main is one commit ahead._
+    - git add team-updates.md
+    - git commit -m "Add team updates file" : _saves the teammate's commit on main._
+21. To rebase your feature branch on top of main's latest changes:
+    - git checkout feature/rebase-practice : _switch back to your feature branch._
+    - git rebase main : _rewinds your branch to the split point, pulls main's newest commits underneath, and replays your commits cleanly on top._
+22. To bring rebased feature branch changes back into main cleanly (Fast-Forward Merge):
+    - git checkout main
+    - git merge feature/rebase-practice : _Git moves the main pointer forward without creating a messy merge commit because the timeline is already a straight line. (If any tiny history split remains, Git may create an 'ort' merge commit instead—this is perfectly safe too!)._
+    - git push origin main : _pushes the updated main to GitHub._
+
+### Interactive Rebase: Polishing and Squashing Commits
+
+23. To create a feature branch for interactive rebasing (cleaning up commits): git checkout -b feature/interactive-rebase
+24. To prepare messy work-in-progress (WIP) commits for practice:
+    - Make a small edit (with a typo), stage, and commit with git commit -m "wip".
+    - Fix the typo, stage, and commit with git commit -m "fix typo".
+    - Repeat this process with another commit ("more stuff") and final fix ("done maybe").
+    - git push -u origin feature/interactive-rebase : _pushes your messy branch to GitHub so you can compare the clean version later._
+25. To view your messy history before rebasing: git log --oneline -5
+26. To launch the interactive rebase editor for your last 4 commits: git rebase -i HEAD~4
+27. To edit the to-do list in the first Nano screen (Screen 1):
+    - Change the first line's command from pick to reword : _tells Git to keep the code but let us rewrite its message._
+        1. Pick (p): Keep the commit and its message exactly as-is.
+        2. Reword (r): Keep the commit's code changes, but edit the commit message.
+        3. Squash (s): Merge the commit's code changes into the previous commit and combine their commit messages.
+    - Change the remaining three lines from pick to squash : _folds these commits into the first one, keeping all code but removing messy comments._
+    - Use EXACTLY one space between commands, IDs, and messages (multiple spaces can confuse Git!).
+    - Save and exit: Ctrl+O > Enter > Ctrl+X.
+28. To write your clean commit messages in the following Nano screens:
+    - In Screen 2 (Reword): Backspace the "wip" text and write your clean message: "Add git stash lesson and interactive rebase preference". Save and exit.
+    - In Screen 3 (Squash): Hold down BACKSPACE to completely delete all default text and helper comments on the screen (since Windows Cursor shortcuts hijack Ctrl+K, backspacing is the safest way). Once empty, write the same clean message. Save and exit.
+29. To overwrite the messy history on GitHub with your clean local commit: git push origin feature/interactive-rebase --force-with-lease
+    - ***The --force-with-lease flag is the safe, professional version of --force. It tells GitHub to overwrite your branch, but only if no teammates have pushed new work to it since you last fetched.***
+30. To finalize the feature on GitHub:
+    - Open your Pull Request and verify it has automatically dropped from 4 commits to exactly 1 clean commit.
+    - Click Squash and merge, then Confirm squash and merge.
+31. To safely synchronize your local main branch with GitHub after merging:
+    - git checkout main
+    - git fetch origin : _downloads the latest state from GitHub without changing local files._
+    - git reset --hard origin/main : _discards mismatched local history and forces your local main to match GitHub perfectly._
+
+## Git Stash: Context-Switching & Saving Work-in-Progress (WIP)
+
+32. To create a branch to practice stashing (saving work-in-progress): git checkout -b stash-practice
+33. To temporarily shelf your uncommitted changes and clean your workspace: git stash
+    - _Acts as a clipboard for your folder. Reverts your working files back to match the last commit so you can switch branches cleanly without committing half-finished work._
+34. To view all currently stashed items on your computer: git stash list
+35. To restore your stashed changes and clean up the list: git stash pop
+    - _Applies the most recent stashed changes back into your files (they will appear in red as unstaged changes) and automatically deletes (drops) that backup entry from the stash list._
+36. ***Advanced Multi-Stash Tip:***
+    - git stash pop stash@{n} : _restores the specific stash at index n and deletes it._
+    - git stash apply stash@{n} : _restores the changes from stash n but keeps the backup on your stash list (great for applying the same changes across multiple branches!)._
 
 You just need main to have a commit that your feature branch does not have. This simulates a real scenario where a teammate pushed new work while you were building your feature.
 
@@ -116,86 +173,3 @@ You just need main to have a commit that your feature branch does not have. This
   ```bash
   git branch -M main
   ```
-# Git Learning Log: Mastering Interactive Rebase & Force-Pushing
-
-## Goal of Step 4: Clean Up Commits with Interactive Rebase
-The primary goal of this step is **professional branding and history tidying**. During active development, it is completely normal to make small, messy "work-in-progress" (WIP) commits and fix typos. However, before sharing your work with team members or displaying it on your GitHub profile, you use an **interactive rebase** to condense those messy trials into a single, cohesive, and professional unit of work with a clean commit message.
-
----
-
-## Rebasing: Command-by-Command Walkthrough
-
-### 1. Create and Switch to the Feature Branch
-```bash
-git checkout -b feature/interactive-rebase
-```
-* **Purpose**: Creates an isolated sandbox branch called `feature/interactive-rebase` so you can experiment and build features safely without touching the active `main` branch.
-
-### 2. Simulate Messy Development
-* **Action**: Made changes in `conflict-practice.md` (including typos) and committed them one by one.
-* **Commits Created**:
-  1. `wip` (Add a line with a typo: "lifesavr")
-  2. `fix typo` (Correct "lifesavr" to "lifesaver")
-  3. `more stuff` (Add another line with a typo: "interctive")
-  4. `done maybe` (Correct "interctive" to "interactive")
-* **Purpose**: Deliberately creating a sloppy local history of 4 commits to prepare for a cleanup demonstration.
-
-### 3. Initiate the Interactive Rebase
-```bash
-git rebase -i HEAD~4
-```
-* **Purpose**: Launches an interactive rebase for the last 4 commits, opening a text editor (Nano) to restructure your local history.
-
-### 4. Setting the Rebase Commands (Screen 1)
-* **Command Layout**:
-  ```text
-  reword a1b2c3d wip
-  squash e4f5g6h fix typo
-  squash i7j8k9l more stuff
-  squash m0n1o2p done maybe
-  ```
-* **Purpose**:
-  * `reword`: Keeps the code changes of the first commit but pauses the rebase to let us overwrite the message from "wip" to a professional description.
-  * `squash`: Melds/mixes the physical code changes from the latter 3 commits up into the first commit. This reduces 4 commits to exactly 1.
-* **Syntax Spacing Rule**: Use **exactly one space** between the command (`reword`/`squash`), the commit ID, and the original message. Avoid double spaces, even if the editor highlights them differently.
-
-### 5. Writing the New Messages (Screens 2 & 3)
-* **Action**: Cleared out the messy text and substituted:
-  ```text
-  Add git stash lesson and interactive rebase preference
-  ```
-* **Purpose**: Completely replaces the old comments and typo fixes with a single, professional description.
-* **Pro-Tip**: Since Windows Cursor shortcuts hijack `Ctrl+K` (waiting for a chord), use the **Backspace** key to completely delete old text inside Nano. 
-
-### 6. Safely Updating GitHub
-```bash
-git push origin feature/interactive-rebase --force-with-lease
-```
-* **Purpose**: Overwrites your remote feature branch on GitHub with your newly squashed, 1-commit local history.
-* **Why `--force-with-lease` is crucial**: A regular `git push` is blocked because local and remote branch histories are different. Using `--force-with-lease` is the industry-standard safe alternative to `--force`. It tells GitHub: *"Overwrite my branch, but only if no one else has pushed new work to it since I last fetched."*
-
-### 7. Squash & Merge on GitHub
-* **Action**: Opened the Pull Request, verified it automatically dropped from 4 commits to exactly 1 clean commit, and executed a **Squash and merge**.
-* **Purpose**: Integrates the polished commit cleanly into the master `main` branch.
-
-### 8. Synchronizing Your Local Workspace
-```bash
-git checkout main
-git fetch origin
-git reset --hard origin/main
-```
-* **Purpose**:
-  * `git checkout main`: Switches your active directory back to the main timeline.
-  * `git fetch origin`: Downloads GitHub's latest state without changing local files.
-  * `git reset --hard origin/main`: Discards mismatching local commits and forces your local `main` branch to match GitHub's clean merged history perfectly.
-
----
-
-## Critical Git Knowledge & Tips Learned
-
-* **Branch vs. File Hierarchy**: A **branch** is the large timeline container representing your entire repository. A **file** is just a single document sitting inside that container. When you run Git commands, they track the branch as a whole, not files individually.
-* **Git vs. Bash**: Git is a software engine that manages file changes. Bash is a terminal shell environment (the command interpreter) used to write and execute those commands.
-* **Nano Comment Lines**: Lines starting with a hash (`#`) are ignored by Git. They serve purely as helpful guides inside your text editor and do not need to be manually deleted.
-* **Detached HEAD / Stuck Rebases**: If you close an interactive rebase incorrectly, you can get stuck on a temporary timeline branch (`no branch, rebasing`). Use `git rebase --abort` to return safely to your branch without losing work.
-* **Overriding editors directly**: To bypass terminal text editors completely when editing the latest commit message, use:
-  `git commit --amend -m "your message"`
