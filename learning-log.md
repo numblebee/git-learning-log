@@ -179,3 +179,8 @@ You just need main to have a commit that your feature branch does not have. This
 - [Pro Git Book](https://git-scm.com/book/en/v2) - Free comprehensive Git reference
 - [GitHub Docs](https://docs.github.com) - Official GitHub documentation
 - [Oh My Git!](https://ohmygit.org) - Interactive game to learn Git
+
+## Next Steps
+- Learn about rebasing and interactive rebase
+- Explore GitHub Actions for automation
+- Practice contributing to open source projects
