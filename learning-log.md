@@ -135,7 +135,80 @@ __Commands (View -> Terminal/Ctrl + `) and Git steps:-__
     - git stash pop stash@{n} : _restores the specific stash at index n and deletes it._
     - git stash apply stash@{n} : _restores the changes from stash n but keeps the backup on your stash list (great for applying the same changes across multiple branches!)._
 
-You just need main to have a commit that your feature branch does not have. This simulates a real scenario where a teammate pushed new work while you were building your feature.
+## Git Pull Requests (PR) In-Depth
+
+37. To sync your local main branch before starting a new feature (Single Source of Truth synchronization):
+    - git checkout main : _switches you back to the main timeline._
+    - git pull origin main : _downloads any new commits from GitHub and merges them into your local main branch, keeping your local workspace matched with the remote codebase._
+38. To plan and track a new task using GitHub Issues (planning the 'what'):
+    - Go to the Issues tab on GitHub, click New issue, write a descriptive title/body, and click "Assign yourself" under Assignees.
+    - _Concept: Issues plan the "what" before coding. Assigning yourself claims the task to prevent team members from duplicate working on the same feature._
+39. To create and check out a feature branch named after an issue ID:
+    - git checkout -b feature/[issue-number]-[brief-description] (e.g., git checkout -b feature/2-add-resources)
+    - _Concept: A feature branch isolates your workspace so you can safely write code without affecting the main production timeline._
+40. To push your temporary feature branch to GitHub for the first time without saving a persistent upstream link:
+    - git push origin [branch-name]
+    - _Concept (Quiz): Since a feature branch is temporary and will be deleted right after merging, there is no point saving the address (upstream shortcut with -u) if you are never going to push to it again. Just push directly and move on._
+41. To propose merging your work (opening a Pull Request):
+    - Go to the Pull Requests tab on GitHub, click New pull request, select main as the base branch and your feature branch as the compare branch, and click "Create pull request".
+    - _Concept: A Pull Request is a collaborative workspace where team members can review, discuss, and test your code changes. Unlike Issues, we don't assign PRs to ourselves because ownership is automatically tracked by the author stamp. Instead, the sidebar is used to request Reviewers._
+42. To automatically link a Pull Request to a GitHub Issue for automated closing:
+    - In the PR description, type: Closes #[issue-number] (e.g., Closes #2) on its own line.
+    - _Concept (Quiz): When your PR is merged into the default branch (main), GitHub automatically links the PR to the issue and transitions that Issue to the "Closed" status, saving the team manual tracking effort._
+43. To review code additions and change layouts on GitHub:
+    - Click the Files changed tab of your PR to see a highlighted diff (green for additions, red for deletions).
+    - Click the ⚙️ Diff settings gear icon to toggle between Unified (stacked view) and Split (side-by-side columns) views.
+44. To merge using a "Merge Commit" (The default strategy):
+    - Scroll to the bottom of your PR page, click the green "Merge pull request" button, and click "Confirm merge".
+    - _Concept (Quiz): This strategy preserves the complete, chronological history of every single commit made on your feature branch, tying them to main with a dedicated merge commit. Anyone reading your history can trace exactly which commits belonged to which branch._
+45. To pull remote merge changes down to your local machine after merging:
+    - git checkout main
+    - git pull origin main
+    - _Concept: Because the merge happens on GitHub's cloud servers, your local computer does not get these changes automatically. You must run this pull command to sync your local environment with the updated central codebase._
+46. To delete your feature branch locally and on GitHub once it is merged:
+    - git branch -d [branch-name] (deletes local branch)
+    - git push origin --delete [branch-name] (deletes remote branch)
+    - _Concept (Quiz): Your local machine and remote repository are separate systems. Deleting locally does not sync to the cloud, and a standard push is not designed to sync branch deletions. You must explicitly push the remote delete command to clean GitHub._
+47. To merge using "Squash and Merge":
+    - Click the dropdown arrow next to the green merge button on GitHub, select "Squash and merge", and confirm.
+    - _Concept (Quiz): This strategy condenses (squashes) all the individual commits from your feature branch into one single commit with a brand-new commit hash before adding it to main. This keeps your primary branch history clean by hiding messy intermediate commits like "fix typo"._
+48. To delete your local feature branch after a Squash Merge (Safe delete will fail):
+    - git branch -D [branch-name]
+    - _Concept (Quiz): A safe delete (-d) checks if your feature branch's commit hashes exist on main. Because squash merging rewrites history and creates a brand-new commit hash, Git thinks the original commits are unmerged and blocks the deletion. You must use the force-delete flag (-D) to override this warning._
+49. To clean up stale remote-tracking references on your local machine:
+    - git fetch --prune
+    - _Concept: If you delete a branch directly via the GitHub web UI, your local machine still keeps references to it. Running this command sweeps those stale, inactive references out of your "git branch -a" list._
+50. To configure a permanent Pull Request Template for your repository:
+    - Create a folder named .github in your project root, and create a file inside it named pull_request_template.md. Commit and push this file directly to main.
+    - _Concept (Quiz): The template file must live on the default branch (main) because GitHub is hardcoded to scan main's .github/ directory whenever a user opens a new PR. If the template file only exists on an unmerged feature branch, GitHub cannot find or render it._
+51. Structure and markdown code for your permanent pull_request_template.md:
+    ```markdown
+    ## Description
+    Brief description of what this PR does.
+
+    ## Related Issue
+    Closes #(issue number)
+
+    ## Type of Change
+    - [ ] New feature
+    - [ ] Bug fix
+    - [ ] Documentation update
+    - [ ] Refactor
+
+    ## Checklist
+    - [ ] My changes follow the project's style
+    - [ ] I have tested my changes locally
+    - [ ] I have updated documentation if needed
+    ```
+    - _Concept: Each section prompts the PR author to fill in key details. Description explains the change. Related Issue links the PR to the Issue it resolves. Type of Change categorizes the work. Checklist ensures quality checks are complete before merging._
+52. The Chronological Master Sequence of a collaborative team Git/GitHub workflow (Quiz Summary Flow):
+    1. Plan and document the upcoming work by creating a GitHub Issue.
+    2. Pull the latest remote commits locally (git pull origin main) to ensure you start from an up-to-date base.
+    3. Create and switch to an isolated Feature Branch named after your issue.
+    4. Write code, stage your files, and make incremental commits to track your progress.
+    5. Push your feature branch to GitHub and open a Pull Request containing issue-closing keywords (like Closes #ID).
+    6. Conduct a team code review, address feedback, and merge via an approved Merge Strategy (Merge Commit or Squash Merge).
+    7. Switch back to main locally, pull the merged changes, and delete obsolete feature branches to maintain repository hygiene.
 
 ## Git Troubleshooting & Real-World Insights
 
